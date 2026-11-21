@@ -1,0 +1,192 @@
+mysql> USE CollegeDB;
+Database changed
+mysql> create table employee( emp_id int primary key auto_increment,emp_name varchar(50) not null , email varchar(100) not null unique,phone varhcar(15) not null unique,department varchar(30) not null, designation varchar(30) not null, age int not null check(age between 21 and 60), salary decimal(10,2) not null  check(salary>15000), experience int not null check(experience between 0 and 35), joining_year int not null check(joining_year<=2026), status varchar(20) not null check(status in 'Active','Inactive','On leave')), bonus decimal(10,2) not null check (bonus>=0), check(experience <=age-21),check(experience <10 or salary>=50000),check(department='IT' and designation in ('Developer','Tester','Team Lead')) or (department='HR' and designation in ('HR Executive','HR Manager')) or (department ='Finance' and designation in ('Accountant','Finance Manager')) or (department='Sales' and designation in ('Sales Executive','Sales Manager'))),
+    ->     CHECK (
+    ->         (status = 'Active')
+    ->         OR
+    ->         (status = 'Inactive' AND bonus = 0)
+    ->         OR
+    ->         (status = 'On Leave' AND bonus <= salary * 0.20)
+    ->     ),
+    ->
+    ->     CHECK (experience <= 2026 - joining_year)
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'varhcar(15) not null unique,department varchar(30) not null, designation varchar' at line 1
+mysql>
+mysql> CREATE TABLE employee (
+    ->     emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->
+    ->     emp_name VARCHAR(50) NOT NULL,
+    ->     email VARCHAR(100) NOT NULL UNIQUE,
+    ->     phone VARCHAR(15) NOT NULL UNIQUE,
+    ->
+    ->     department VARCHAR(30) NOT NULL,
+    ->     designation VARCHAR(30) NOT NULL,
+    ->
+    ->     age INT NOT NULL
+    ->         CHECK (age BETWEEN 21 AND 60),
+    ->
+    ->     salary DECIMAL(10,2) NOT NULL
+    ->         CHECK (salary > 15000),
+    ->
+    ->     experience INT NOT NULL
+    ->         CHECK (experience BETWEEN 0 AND 35),
+    ->
+    ->     joining_year INT NOT NULL
+    ->         CHECK (joining_year <= 2026),
+    ->
+    ->     status VARCHAR(20) NOT NULL
+    ->         CHECK (status IN ('Active', 'Inactive', 'On Leave')),
+    ->
+    ->     bonus DECIMAL(10,2) NOT NULL
+    ->         CHECK (bonus >= 0),
+    ->
+    ->     CHECK (experience <= age - 21),
+    ->
+    ->     CHECK (
+    ->         experience < 10 OR salary >= 50000
+    ->     ),
+    ->
+    ->     CHECK (
+    ->         (department = 'IT'
+    ->             AND designation IN ('Developer', 'Tester', 'Team Lead'))
+    ->         OR
+    ->         (department = 'HR'
+    ->             AND designation IN ('HR Executive', 'HR Manager'))
+    ->         OR
+    ->         (department = 'Finance'
+    ->             AND designation IN ('Accountant', 'Finance Manager'))
+    ->         OR
+    ->         (department = 'Sales'
+    ->             AND designation IN ('Sales Executive', 'Sales Manager'))
+    ->     ),
+    ->
+    ->     CHECK (
+    ->         (status = 'Active')
+    ->         OR
+    ->         (status = 'Inactive' AND bonus = 0)
+    ->         OR
+    ->         (status = 'On Leave' AND bonus <= salary * 0.20)
+    ->     ),
+    ->
+    ->     CHECK (experience <= 2026 - joining_year)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation,
+    ->  age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> (...);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '...)' at line 5
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Age Exp', 'test11@gmail.com', '9000000011', 'IT', 'Developer', 25, 60000, 10, 2016, 'Active', 1000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_7' is violated.
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Salary Exp', 'test12@gmail.com', '9000000012', 'IT', 'Developer', 40, 35000, 12, 2014, 'Active', 1000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_8' is violated.
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Department', 'test13@gmail.com', '9000000013', 'IT', 'HR Manager', 30, 40000, 5, 2021, 'Active', 1000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_9' is violated.
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Inactive', 'test14@gmail.com', '9000000014', 'IT', 'Developer', 30, 40000, 5, 2021, 'Inactive', 5000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_10' is violated.
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Leave', 'test15@gmail.com', '9000000015', 'IT', 'Developer', 30, 50000, 5, 2021, 'On Leave', 15000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_10' is violated.
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Joining', 'test16@gmail.com', '9000000016', 'IT', 'Developer', 30, 35000, 10, 2020, 'Active', 1000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_11' is violated.
+mysql>
+mysql> INSERT INTO employee
+    -> (emp_name, email, phone, department, designation, age, salary, experience, joining_year, status, bonus)
+    -> VALUES
+    -> ('Test Future', 'test17@gmail.com', '9000000017', 'IT', 'Developer', 25, 30000, 0, 2027, 'Active', 1000);
+ERROR 3819 (HY000): Check constraint 'employee_chk_11' is violated.
+mysql>
+mysql> SELECT COUNT(*) AS total_employees
+    -> FROM employee;
++-----------------+
+| total_employees |
++-----------------+
+|               0 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT department, COUNT(*) AS total_employees
+    -> FROM employee
+    -> GROUP BY department;
+Empty set (0.01 sec)
+
+mysql> select*from employee;
+Empty set (0.00 sec)
+
+mysql> show create table employee;
++----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table    | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
++----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| employee | CREATE TABLE `employee` (
+  `emp_id` int NOT NULL AUTO_INCREMENT,
+  `emp_name` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `phone` varchar(15) NOT NULL,
+  `department` varchar(30) NOT NULL,
+  `designation` varchar(30) NOT NULL,
+  `age` int NOT NULL,
+  `salary` decimal(10,2) NOT NULL,
+  `experience` int NOT NULL,
+  `joining_year` int NOT NULL,
+  `status` varchar(20) NOT NULL,
+  `bonus` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`emp_id`),
+  UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `phone` (`phone`),
+  CONSTRAINT `employee_chk_1` CHECK ((`age` between 21 and 60)),
+  CONSTRAINT `employee_chk_10` CHECK (((`status` = _cp850'Active') or ((`status` = _cp850'Inactive') and (`bonus` = 0)) or ((`status` = _cp850'On Leave') and (`bonus` <= (`salary` * 0.20))))),
+  CONSTRAINT `employee_chk_11` CHECK ((`experience` <= (2026 - `joining_year`))),
+  CONSTRAINT `employee_chk_2` CHECK ((`salary` > 15000)),
+  CONSTRAINT `employee_chk_3` CHECK ((`experience` between 0 and 35)),
+  CONSTRAINT `employee_chk_4` CHECK ((`joining_year` <= 2026)),
+  CONSTRAINT `employee_chk_5` CHECK ((`status` in (_cp850'Active',_cp850'Inactive',_cp850'On Leave'))),
+  CONSTRAINT `employee_chk_6` CHECK ((`bonus` >= 0)),
+  CONSTRAINT `employee_chk_7` CHECK ((`experience` <= (`age` - 21))),
+  CONSTRAINT `employee_chk_8` CHECK (((`experience` < 10) or (`salary` >= 50000))),
+  CONSTRAINT `employee_chk_9` CHECK ((((`department` = _cp850'IT') and (`designation` in (_cp850'Developer',_cp850'Tester',_cp850'Team Lead'))) or ((`department` = _cp850'HR') and (`designation` in (_cp850'HR Executive',_cp850'HR Manager'))) or ((`department` = _cp850'Finance') and (`designation` in (_cp850'Accountant',_cp850'Finance Manager'))) or ((`department` = _cp850'Sales') and (`designation` in (_cp850'Sales Executive',_cp850'Sales Manager')))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
++----------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.01 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_collegedb |
++---------------------+
+| employee            |
+| gymmembers          |
+| patients            |
+| students            |
++---------------------+
+4 rows in set (0.00 sec)
+
+mysql> select*from employee;
+Empty set (0.00 sec)
+
+mysql>

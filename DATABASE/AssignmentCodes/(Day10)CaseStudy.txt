@@ -1,0 +1,302 @@
+mysql> drop database if exists hospital_management;
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+mysql> create database hospital_management;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use hospital_management;
+Database changed
+mysql>
+mysql> create table department (department_id int primary key, department_name varchar(50) not null, floor_no int not null);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table doctor (doctor_id int primary key, doctor_name varchar(50) not null, specialization varchar(50) not null, department_id int null, foreign key (department_id) references department(department_id) on delete set null on update cascade);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table patient (patient_id int primary key, patient_name varchar(50) not null, gender varchar(10) not null, city varchar(50) not null);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table medicine (medicine_id int primary key, medicine_name varchar(50) not null, manufacturer varchar(50) not null, price decimal(8,2) not null);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> create table appointment (appointment_id int primary key, appointment_date date not null, appointment_time time not null, patient_id int not null, doctor_id int null, department_id int null, status varchar(20) not null, foreign key (patient_id) references patient(patient_id) on delete cascade on update cascade, foreign key (doctor_id) references doctor(doctor_id) on delete set null on update set null, foreign key (department_id) references department(department_id) on delete set null on update cascade);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table prescription (prescription_id int primary key, prescription_date date not null, appointment_id int not null, patient_id int not null, doctor_id int null, remarks varchar(100), foreign key (appointment_id) references appointment(appointment_id) on delete cascade on update cascade, foreign key (patient_id) references patient(patient_id) on delete cascade on update cascade, foreign key (doctor_id) references doctor(doctor_id) on delete set null on update cascade);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table prescription_medicine (prescription_id int not null, medicine_id int not null, dosage varchar(10) not null, duration_days int not null, quantity int not null, primary key (prescription_id, medicine_id), foreign key (prescription_id) references prescription(prescription_id) on delete cascade on update cascade, foreign key (medicine_id) references medicine(medicine_id) on delete restrict on update cascade);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> insert into department values (101,'Cardiology',3),(102,'Neurology',4),(103,'Orthopedics',2),(104,'Dermatology',1);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> insert into doctor values (201,'Dr. Rajesh Sharma','Cardiologist',101),(202,'Dr. Neha Verma','Neurologist',102),(203,'Dr. Amit Jain','Orthopedic',103),(204,'Dr. Priya Singh','Dermatologist',104),(205,'Dr. Karan Mehta','Cardiologist',101);
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into patient values (301,'Rahul Verma','Male','Indore'),(302,'Sneha Sharma','Female','Bhopal'),(303,'Amit Patel','Male','Indore'),(304,'Pooja Gupta','Female','Ujjain'),(305,'Rohan Jain','Male','Dewas'),(306,'Neha Patel','Female','Indore');
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> insert into medicine values (401,'Paracetamol','ABC Pharma',30),(402,'Azithromycin','XYZ Pharma',120),(403,'Pantoprazole','MedLife',80),(404,'Amoxicillin','HealthCare Pharma',150),(405,'Ibuprofen','ABC Pharma',60),(406,'Cetirizine','MedLife',45);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> insert into appointment values (501,'2026-09-01','10:00:00',301,201,101,'Completed'),(502,'2026-09-01','11:00:00',302,202,102,'Completed'),(503,'2026-09-02','09:30:00',303,203,103,'Completed'),(504,'2026-09-02','12:00:00',304,204,104,'Cancelled'),(505,'2026-09-03','10:30:00',301,205,101,'Completed'),(506,'2026-09-03','11:30:00',305,203,103,'Completed'),(507,'2026-09-04','09:00:00',306,201,101,'Scheduled'),(508,'2026-09-04','14:00:00',302,202,102,'Scheduled');
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> insert into prescription values (601,'2026-09-01',501,301,201,'BP observation'),(602,'2026-09-01',502,302,202,'Migraine treatment'),(603,'2026-09-02',503,303,203,'Knee pain'),(604,'2026-09-03',505,301,205,'Heart checkup'),(605,'2026-09-03',506,305,203,'Back pain');
+Query OK, 5 rows affected (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> insert into prescription_medicine values (601,401,'1-0-1',5,10),(601,403,'1-0-0',5,5),(602,403,'1-0-0',7,7),(602,406,'0-0-1',5,5),(603,405,'1-0-1',5,10),(603,403,'1-0-0',5,5),(604,401,'1-0-1',3,6),(604,403,'1-0-0',3,3),(605,405,'1-0-1',7,14);
+Query OK, 9 rows affected (0.01 sec)
+Records: 9  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> select * from department;
++---------------+-----------------+----------+
+| department_id | department_name | floor_no |
++---------------+-----------------+----------+
+|           101 | Cardiology      |        3 |
+|           102 | Neurology       |        4 |
+|           103 | Orthopedics     |        2 |
+|           104 | Dermatology     |        1 |
++---------------+-----------------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select * from doctor;
++-----------+-------------------+----------------+---------------+
+| doctor_id | doctor_name       | specialization | department_id |
++-----------+-------------------+----------------+---------------+
+|       201 | Dr. Rajesh Sharma | Cardiologist   |           101 |
+|       202 | Dr. Neha Verma    | Neurologist    |           102 |
+|       203 | Dr. Amit Jain     | Orthopedic     |           103 |
+|       204 | Dr. Priya Singh   | Dermatologist  |           104 |
+|       205 | Dr. Karan Mehta   | Cardiologist   |           101 |
++-----------+-------------------+----------------+---------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from patient;
++------------+--------------+--------+--------+
+| patient_id | patient_name | gender | city   |
++------------+--------------+--------+--------+
+|        301 | Rahul Verma  | Male   | Indore |
+|        302 | Sneha Sharma | Female | Bhopal |
+|        303 | Amit Patel   | Male   | Indore |
+|        304 | Pooja Gupta  | Female | Ujjain |
+|        305 | Rohan Jain   | Male   | Dewas  |
+|        306 | Neha Patel   | Female | Indore |
++------------+--------------+--------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select * from medicine;
++-------------+---------------+-------------------+--------+
+| medicine_id | medicine_name | manufacturer      | price  |
++-------------+---------------+-------------------+--------+
+|         401 | Paracetamol   | ABC Pharma        |  30.00 |
+|         402 | Azithromycin  | XYZ Pharma        | 120.00 |
+|         403 | Pantoprazole  | MedLife           |  80.00 |
+|         404 | Amoxicillin   | HealthCare Pharma | 150.00 |
+|         405 | Ibuprofen     | ABC Pharma        |  60.00 |
+|         406 | Cetirizine    | MedLife           |  45.00 |
++-------------+---------------+-------------------+--------+
+6 rows in set (0.00 sec)
+
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |           101 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |           102 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |       203 |           103 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |           104 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |       205 |           101 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |       203 |           103 | Completed |
+|            507 | 2026-09-04       | 09:00:00         |        306 |       201 |           101 | Scheduled |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |           102 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+8 rows in set (0.00 sec)
+
+mysql> select * from prescription;
++-----------------+-------------------+----------------+------------+-----------+--------------------+
+| prescription_id | prescription_date | appointment_id | patient_id | doctor_id | remarks            |
++-----------------+-------------------+----------------+------------+-----------+--------------------+
+|             601 | 2026-09-01        |            501 |        301 |       201 | BP observation     |
+|             602 | 2026-09-01        |            502 |        302 |       202 | Migraine treatment |
+|             603 | 2026-09-02        |            503 |        303 |       203 | Knee pain          |
+|             604 | 2026-09-03        |            505 |        301 |       205 | Heart checkup      |
+|             605 | 2026-09-03        |            506 |        305 |       203 | Back pain          |
++-----------------+-------------------+----------------+------------+-----------+--------------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from prescription_medicine;
++-----------------+-------------+--------+---------------+----------+
+| prescription_id | medicine_id | dosage | duration_days | quantity |
++-----------------+-------------+--------+---------------+----------+
+|             601 |         401 | 1-0-1  |             5 |       10 |
+|             601 |         403 | 1-0-0  |             5 |        5 |
+|             602 |         403 | 1-0-0  |             7 |        7 |
+|             602 |         406 | 0-0-1  |             5 |        5 |
+|             603 |         403 | 1-0-0  |             5 |        5 |
+|             603 |         405 | 1-0-1  |             5 |       10 |
+|             604 |         401 | 1-0-1  |             3 |        6 |
+|             604 |         403 | 1-0-0  |             3 |        3 |
+|             605 |         405 | 1-0-1  |             7 |       14 |
++-----------------+-------------+--------+---------------+----------+
+9 rows in set (0.00 sec)
+
+mysql>
+mysql> -- task 9: invalid fk (error aayega, normal hai)
+mysql> insert into appointment values (509,'2026-09-05','10:00:00',999,201,101,'Scheduled');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`hospital_management`.`appointment`, CONSTRAINT `appointment_ibfk_1` FOREIGN KEY (`patient_id`) REFERENCES `patient` (`patient_id`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql>
+mysql> -- task 12: on delete restrict (error aayega, normal hai)
+mysql> delete from medicine where medicine_id = 406;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`hospital_management`.`prescription_medicine`, CONSTRAINT `prescription_medicine_ibfk_2` FOREIGN KEY (`medicine_id`) REFERENCES `medicine` (`medicine_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+mysql>
+mysql> -- task 10: on delete cascade
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |           101 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |           102 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |       203 |           103 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |           104 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |       205 |           101 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |       203 |           103 | Completed |
+|            507 | 2026-09-04       | 09:00:00         |        306 |       201 |           101 | Scheduled |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |           102 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+8 rows in set (0.00 sec)
+
+mysql> delete from patient where patient_id = 306;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |           101 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |           102 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |       203 |           103 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |           104 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |       205 |           101 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |       203 |           103 | Completed |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |           102 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- task 11: on delete set null
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |           101 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |           102 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |       203 |           103 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |           104 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |       205 |           101 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |       203 |           103 | Completed |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |           102 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> delete from doctor where doctor_id = 205;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |           101 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |           102 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |       203 |           103 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |           104 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |      NULL |           101 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |       203 |           103 | Completed |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |           102 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- task 13: on update cascade
+mysql> update department set department_id = 1001 where department_id = 101;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update department set department_id = 1002 where department_id = 102;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update department set department_id = 1003 where department_id = 103;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update department set department_id = 1004 where department_id = 104;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from department;
++---------------+-----------------+----------+
+| department_id | department_name | floor_no |
++---------------+-----------------+----------+
+|          1001 | Cardiology      |        3 |
+|          1002 | Neurology       |        4 |
+|          1003 | Orthopedics     |        2 |
+|          1004 | Dermatology     |        1 |
++---------------+-----------------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select * from doctor;
++-----------+-------------------+----------------+---------------+
+| doctor_id | doctor_name       | specialization | department_id |
++-----------+-------------------+----------------+---------------+
+|       201 | Dr. Rajesh Sharma | Cardiologist   |          1001 |
+|       202 | Dr. Neha Verma    | Neurologist    |          1002 |
+|       203 | Dr. Amit Jain     | Orthopedic     |          1003 |
+|       204 | Dr. Priya Singh   | Dermatologist  |          1004 |
++-----------+-------------------+----------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |          1001 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |          1002 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |       203 |          1003 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |          1004 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |      NULL |          1001 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |       203 |          1003 | Completed |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |          1002 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> -- task 14: on update set null
+mysql> update doctor set doctor_id = 250 where doctor_id = 203;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from appointment;
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+| appointment_id | appointment_date | appointment_time | patient_id | doctor_id | department_id | status    |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+|            501 | 2026-09-01       | 10:00:00         |        301 |       201 |          1001 | Completed |
+|            502 | 2026-09-01       | 11:00:00         |        302 |       202 |          1002 | Completed |
+|            503 | 2026-09-02       | 09:30:00         |        303 |      NULL |          1003 | Completed |
+|            504 | 2026-09-02       | 12:00:00         |        304 |       204 |          1004 | Cancelled |
+|            505 | 2026-09-03       | 10:30:00         |        301 |      NULL |          1001 | Completed |
+|            506 | 2026-09-03       | 11:30:00         |        305 |      NULL |          1003 | Completed |
+|            508 | 2026-09-04       | 14:00:00         |        302 |       202 |          1002 | Scheduled |
++----------------+------------------+------------------+------------+-----------+---------------+-----------+
+7 rows in set (0.00 sec)
+
+mysql> select * from prescription;

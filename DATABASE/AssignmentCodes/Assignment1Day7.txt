@@ -1,0 +1,153 @@
+Enter password: ********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 19
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql>
+mysql> CREATE DATABASE CollegeDB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
+mysql> USE CollegeDB;
+Database changed
+mysql> create table Students( Studentid int primary key,name varchar(50) not null,age int check(age between 18 and 25),marks decimal(5,2) check(marks between 0 and 100));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_collegedb |
++---------------------+
+| students            |
++---------------------+
+1 row in set (0.02 sec)
+
+mysql>
+mysql> INSERT INTO Students
+    -> VALUES (102, 'Bob', 17, 90.0);
+ERROR 3819 (HY000): Check constraint 'students_chk_1' is violated.
+mysql>
+mysql> INSERT INTO Students
+    -> VALUES (103, 'Charlie', 22, 105.0);
+ERROR 3819 (HY000): Check constraint 'students_chk_2' is violated.
+mysql>
+mysql> INSERT INTO Students
+    -> VALUES (104, 'David', 24, 75.0);
+Query OK, 1 row affected (0.01 sec)
+
+mysql>
+mysql> SELECT * FROM Students;
++-----------+-------+------+-------+
+| Studentid | name  | age  | marks |
++-----------+-------+------+-------+
+|       104 | David |   24 | 75.00 |
++-----------+-------+------+-------+
+1 row in set (0.00 sec)
+
+mysql> create table Patients(patientID int primary key ,PatientName varchar(50) not null, age int check(age between 1 and 100),AdmissionStatus varchar(15) default 'Admitted' check(AdmissionStatus in ('Admitted','Discharged')), TreatmentCost Decimal(10,2) check (TreatmentCost >=1000));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> INSERT INTO Patients
+    -> VALUES (202, 'Linda', 105, 'Admitted', 8000);
+ERROR 3819 (HY000): Check constraint 'patients_chk_1' is violated.
+mysql>
+mysql> INSERT INTO Patients
+    -> VALUES (203, 'David', 40, DEFAULT, 1200);
+Query OK, 1 row affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO Patients
+    -> VALUES (204, 'Sarah', 30, 'Discharged', 700);
+ERROR 3819 (HY000): Check constraint 'patients_chk_3' is violated.
+mysql>
+mysql> SELECT * FROM Patients;
++-----------+-------------+------+-----------------+---------------+
+| patientID | PatientName | age  | AdmissionStatus | TreatmentCost |
++-----------+-------------+------+-----------------+---------------+
+|       203 | David       |   40 | Admitted        |       1200.00 |
++-----------+-------------+------+-----------------+---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> CREATE TABLE GymMembers (
+    ->     MemberID INT PRIMARY KEY,
+    ->     MemberName VARCHAR(50) NOT NULL,
+    ->     MembershipType VARCHAR(15)
+    ->         DEFAULT 'Basic'
+    ->         CHECK (MembershipType IN ('Basic', 'Premium', 'VIP')),
+    ->     MonthlyFee DECIMAL(6,2) CHECK (MonthlyFee >= 500)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> INSERT INTO GymMembers
+    -> VALUES (501, 'John', 'Premium', 1200);
+Query OK, 1 row affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO GymMembers
+    -> VALUES (502, 'Emma', 'Gold', 800);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_1' is violated.
+mysql>
+mysql> INSERT INTO GymMembers
+    -> VALUES (503, 'Daniel', DEFAULT, 700);
+Query OK, 1 row affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO GymMembers
+    -> VALUES (504, 'Sophia', 'VIP', 300);
+ERROR 3819 (HY000): Check constraint 'gymmembers_chk_2' is violated.
+mysql>
+mysql> SELECT * FROM GymMembers;
++----------+------------+----------------+------------+
+| MemberID | MemberName | MembershipType | MonthlyFee |
++----------+------------+----------------+------------+
+|      501 | John       | Premium        |    1200.00 |
+|      503 | Daniel     | Basic          |     700.00 |
++----------+------------+----------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> show tables;
++---------------------+
+| Tables_in_collegedb |
++---------------------+
+| gymmembers          |
+| patients            |
+| students            |
++---------------------+
+3 rows in set (0.00 sec)
+
+mysql> select*from students;
++-----------+-------+------+-------+
+| Studentid | name  | age  | marks |
++-----------+-------+------+-------+
+|       104 | David |   24 | 75.00 |
++-----------+-------+------+-------+
+1 row in set (0.00 sec)
+
+mysql> select*from patients;
++-----------+-------------+------+-----------------+---------------+
+| patientID | PatientName | age  | AdmissionStatus | TreatmentCost |
++-----------+-------------+------+-----------------+---------------+
+|       203 | David       |   40 | Admitted        |       1200.00 |
++-----------+-------------+------+-----------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> select *from gymmembers;
++----------+------------+----------------+------------+
+| MemberID | MemberName | MembershipType | MonthlyFee |
++----------+------------+----------------+------------+
+|      501 | John       | Premium        |    1200.00 |
+|      503 | Daniel     | Basic          |     700.00 |
++----------+------------+----------------+------------+
+2 rows in set (0.00 sec)
+
+mysql>

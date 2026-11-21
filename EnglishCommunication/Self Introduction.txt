@@ -1,0 +1,38 @@
+Self Introduction
+
+Good morning, ma'am/sir.
+
+First of all, thank you for giving me this opportunity to introduce myself.
+
+My name is Mohit Gole, and I am from Indore, Madhya Pradesh.
+
+Currently, I am pursuing my Bachelor of Technology in Computer Science Engineering from Indore Institute of Science and Technology, and I am in my third year.
+
+Along with my academics, I am undergoing IT training at InfoBeans Foundation, where I am enhancing my technical and professional skills.
+
+Talking about my technical skills, I have knowledge of Python, Core Java, MySQL, HTML, CSS, and Flask. My strongest programming language is Python.
+
+I have also developed an individual web-based project called **PrepPilot** using Python, Flask, HTML, CSS, and MySQL. It consists of three main modules: Python programming, DSA practice, and English speaking. Developing this project helped me gain practical experience in web development and database management.
+
+Coming to my strengths, I consider myself a hardworking person and a quick learner. I enjoy exploring new technologies, solving problems, and continuously improving myself.
+
+My career goal is to start my journey as a software developer, contribute my skills to an organization, gain industry experience, and grow professionally.
+
+That's all about me.
+
+Thank you, ma'am/sir.
+
+
+
+
+Why should i Hire you ? 
+
+Ma'am, I believe you should hire me because I have the right combination of technical knowledge, practical experience, and a learning attitude.
+
+I don't just focus on learning concepts; I also believe in implementing them. For example, I independently developed a web-based project called PrepPilot using Python, Flask, HTML, CSS, and MySQL.
+
+I am a quick learner, a hardworking person, and someone who takes responsibility for completing assigned tasks.
+
+As a fresher, I may not know everything today, but I have the confidence and willingness to learn whatever is required.
+
+If you give me this opportunity, I will make sure that my performance, dedication, and hard work justify your decision to hire me.

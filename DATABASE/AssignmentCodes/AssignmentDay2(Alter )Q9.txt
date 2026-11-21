@@ -1,0 +1,233 @@
+
+
+QNO 9:
+
+
+You are designing a system to store movie reviews. Start with basic details and then evolve the table structure using ALTER, RENAME, TRUNCATE, and DROP, and perform INSERT operations at each stage.
+
+ Initial Table Creation:
+Create a table movie_reviews with the following columns:
+
+review_id INT
+
+movie_title VARCHAR(150)
+
+reviewer_name VARCHAR(100)
+
+rating DECIMAL(2,1)
+
+review_text TEXT
+
+ Insert 3 sample movie reviews
+
+Step 1: Add More Columns (ALTER)
+Add the following columns using ALTER:
+
+review_date DATE
+
+platform VARCHAR(50) — (e.g., IMDb, Rotten Tomatoes)
+
+likes INT
+
+ Insert 2 more rows with new columns
+
+ Step 2: Rename a Column
+Rename the column reviewer_name to critic_name
+
+ Step 3: Modify Column Types
+Modify:
+
+rating to DECIMAL(3,1)
+
+movie_title to VARCHAR(200)
+
+ Step 4: Drop an Unnecessary Column
+Drop the likes column
+
+ Step 5: Truncate the Table
+Truncate the table so all data is removed
+
+ Step 6: Rename the Table
+Rename movie_reviews to archived_reviews
+
+ Step 7: Drop the Table
+Finally, drop the archived_reviews table
+
+
+
+mysql> create table movie_review( review_id int , movie_title varchar(150), reviewer_name varchar(100), rating decimal(2,1),review_text text);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc movie_review;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| review_id     | int          | YES  |     | NULL    |       |
+| movie_title   | varchar(150) | YES  |     | NULL    |       |
+| reviewer_name | varchar(100) | YES  |     | NULL    |       |
+| rating        | decimal(2,1) | YES  |     | NULL    |       |
+| review_text   | text         | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+5 rows in set (0.03 sec)
+
+mysql> insert into movie_review values(1,'Tufan','mohit gole ',4.3,'movie was nice ');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select*from movie_review;
++-----------+-------------+---------------+--------+-----------------+
+| review_id | movie_title | reviewer_name | rating | review_text     |
++-----------+-------------+---------------+--------+-----------------+
+|         1 | Tufan       | mohit gole    |    4.3 | movie was nice  |
++-----------+-------------+---------------+--------+-----------------+
+1 row in set (0.00 sec)
+
+mysql> insert into movie_review values(2,'Dhurander','Kunal Verma ',4.0,'movie was Energetic and Made on india Pakistan  ');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into movie_review values(2,'Dhurander','Kunal Verma ',4.0,'movie was Energetic and Made on india Pakistan  ');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select*from movie_review;
++-----------+-------------+---------------+--------+--------------------------------------------------+
+| review_id | movie_title | reviewer_name | rating | review_text                                      |
++-----------+-------------+---------------+--------+--------------------------------------------------+
+|         1 | Tufan       | mohit gole    |    4.3 | movie was nice                                   |
+|         2 | Dhurander   | Kunal Verma   |    4.0 | movie was Energetic and Made on india Pakistan   |
+|         2 | Dhurander   | Kunal Verma   |    4.0 | movie was Energetic and Made on india Pakistan   |
++-----------+-------------+---------------+--------+--------------------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> insert into movie_review values(3,'The INdia ','Nikhil ',4.0,'movie was Energetic and Made on india Pakistan  ');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> alter table movie_review add review_date date;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc movie_review;
++---------------+--------------+------+-----+---------+-------+
+| Field         | Type         | Null | Key | Default | Extra |
++---------------+--------------+------+-----+---------+-------+
+| review_id     | int          | YES  |     | NULL    |       |
+| movie_title   | varchar(150) | YES  |     | NULL    |       |
+| reviewer_name | varchar(100) | YES  |     | NULL    |       |
+| rating        | decimal(2,1) | YES  |     | NULL    |       |
+| review_text   | text         | YES  |     | NULL    |       |
+| review_date   | date         | YES  |     | NULL    |       |
++---------------+--------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> alter table movie_review add platform varchar(50),likes int;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'likes int' at line 1
+mysql> alter table movie_review add (platform varchar(50),likes int );
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into movie_review values(4,'Premratan','yashwant ',3.4,'boring mvie',2027-03-03,'hotstart',23000);
+ERROR 1292 (22007): Incorrect date value: '2021' for column 'review_date' at row 1
+mysql> insert into movie_review values(4,'Premratan','yashwant ',3.4,'boring mvie','2027-03-03','hotstart',23000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from movie_review;
++-----------+-------------+---------------+--------+--------------------------------------------------+-------------+----------+-------+
+| review_id | movie_title | reviewer_name | rating | review_text                                      | review_date | platform | likes |
++-----------+-------------+---------------+--------+--------------------------------------------------+-------------+----------+-------+
+|         1 | Tufan       | mohit gole    |    4.3 | movie was nice                                   | NULL        | NULL     |  NULL |
+|         2 | Dhurander   | Kunal Verma   |    4.0 | movie was Energetic and Made on india Pakistan   | NULL        | NULL     |  NULL |
+|         2 | Dhurander   | Kunal Verma   |    4.0 | movie was Energetic and Made on india Pakistan   | NULL        | NULL     |  NULL |
+|         3 | The INdia   | Nikhil        |    4.0 | movie was Energetic and Made on india Pakistan   | NULL        | NULL     |  NULL |
+|         4 | Premratan   | yashwant      |    3.4 | boring mvie                                      | 2027-03-03  | hotstart | 23000 |
++-----------+-------------+---------------+--------+--------------------------------------------------+-------------+----------+-------+
+5 rows in set (0.00 sec)
+       insert into movie_review values(5,'Bhisma','yashwant ',3.4,'boring mvie','2025-05-03','hot',23000);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> rename table reviewer_name to critic_name;
+ERROR 1146 (42S02): Table 'movie.reviewer_name' doesn't exist
+mysql> alter table movie_review rename reviewer_name to critic_name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to critic_name' at line 1
+mysql> alter table movie_review rename coloum reviewer_name to critic_name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'reviewer_name to critic_name' at line 1
+mysql> alter table movie_review rename coloumn reviewer_name to critic_name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'reviewer_name to critic_name' at line 1
+mysql> alter table movie_review rename colunm reviewer_name to critic_name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'reviewer_name to critic_name' at line 1
+mysql> alter table movie_review rename column reviewer_name to critic_name;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc movie_review;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| review_id   | int          | YES  |     | NULL    |       |
+| movie_title | varchar(150) | YES  |     | NULL    |       |
+| critic_name | varchar(100) | YES  |     | NULL    |       |
+| rating      | decimal(2,1) | YES  |     | NULL    |       |
+| review_text | text         | YES  |     | NULL    |       |
+| review_date | date         | YES  |     | NULL    |       |
+| platform    | varchar(50)  | YES  |     | NULL    |       |
+| likes       | int          | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table movie_review update column rating (decimal(2.1) to decimal(3.1) );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'update column rating (decimal(2.1) to decimal(3.1) )' at line 1
+mysql> alter table movie_review modify column rating decimal(3.1);
+Query OK, 6 rows affected, 3 warnings (0.05 sec)
+Records: 6  Duplicates: 0  Warnings: 3
+
+mysql> alter table movie_review modify column rating decimal(3.1) ,;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> alter table movie_review modify column rating decimal(3.1) , movie_title varchar(200);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'movie_title varchar(200)' at line 1
+mysql> alter table movie_review modify column rating decimal(3,1), modify column movie_title varchar(200);
+Query OK, 6 rows affected (0.05 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> alter table movie_review drop column likes;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select*from movie_review;
++-----------+-------------+--------------+--------+--------------------------------------------------+-------------+----------+
+| review_id | movie_title | critic_name  | rating | review_text                                      | review_date | platform |
++-----------+-------------+--------------+--------+--------------------------------------------------+-------------+----------+
+|         1 | Tufan       | mohit gole   |    4.0 | movie was nice                                   | NULL        | NULL     |
+|         2 | Dhurander   | Kunal Verma  |    4.0 | movie was Energetic and Made on india Pakistan   | NULL        | NULL     |
+|         2 | Dhurander   | Kunal Verma  |    4.0 | movie was Energetic and Made on india Pakistan   | NULL        | NULL     |
+|         3 | The INdia   | Nikhil       |    4.0 | movie was Energetic and Made on india Pakistan   | NULL        | NULL     |
+|         4 | Premratan   | yashwant     |    3.0 | boring mvie                                      | 2027-03-03  | hotstart |
+|         5 | Bhisma      | yashwant     |    3.0 | boring mvie                                      | 2025-05-03  | hot      |
++-----------+-------------+--------------+--------+--------------------------------------------------+-------------+----------+
+6 rows in set (0.00 sec)
+
+mysql> truncate table movie_review;
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> select*from movie_review;
+Empty set (0.00 sec)
+
+mysql> desc movie_review;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| review_id   | int          | YES  |     | NULL    |       |
+| movie_title | varchar(200) | YES  |     | NULL    |       |
+| critic_name | varchar(100) | YES  |     | NULL    |       |
+| rating      | decimal(3,1) | YES  |     | NULL    |       |
+| review_text | text         | YES  |     | NULL    |       |
+| review_date | date         | YES  |     | NULL    |       |
+| platform    | varchar(50)  | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> rename table movie_review to archived_reviews;
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> drop table archived_reviews ;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> desc archived_reviews;
+ERROR 1146 (42S02): Table 'movie.archived_reviews' doesn't exist
+mysql> ^A

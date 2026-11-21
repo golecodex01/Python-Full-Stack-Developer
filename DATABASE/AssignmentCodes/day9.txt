@@ -1,0 +1,75 @@
+Questions===>
+Find the total number of completed sales for each city where quantity is greater than 2. Display cities in descending order of sales count.
+
+
+mysql> select city ,count(*) from sales where quantity>2 and status='Completed' group by city;
++--------+----------+
+| city   | count(*) |
++--------+----------+
+| Bhopal |        3 |
+| Indore |        3 |
+| Mumbai |        2 |
+| Delhi  |        2 |
+| Pune   |        1 |
++--------+----------+
+5 rows in set (0.04 sec)
+
+mysql> select city ,count(*) from sales where quantity>2 and status='Completed' group by city order by count(*) desc;
++--------+----------+
+| city   | count(*) |
++--------+----------+
+| Bhopal |        3 |
+| Indore |        3 |
+| Mumbai |        2 |
+| Delhi  |        2 |
+| Pune   |        1 |
++--------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select city ,count(*) from sales where quantity>2 and status='Completed' group by city order by count(*) asc;
++--------+----------+
+| city   | count(*) |
++--------+----------+
+| Pune   |        1 |
+| Mumbai |        2 |
+| Delhi  |        2 |
+| Bhopal |        3 |
+| Indore |        3 |
++--------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+
+
+======================2===========================
+mysql> select category , sum(quantity) as totalquantity from sales where discount >300 group by category order by totalquantity desc;
++-------------+---------------+
+| category    | totalquantity |
++-------------+---------------+
+| Electronics |            16 |
+| Grocery     |            12 |
+| Clothing    |            11 |
+| Beauty      |             8 |
+| Sports      |             4 |
+| Furniture   |             3 |
++-------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql>
+
+
+========================3=========================
+
+mysql> select city , sum(price*quantity) as totalsales from sales where status='Completed' group by city order by  totalsales desc;
++--------+------------+
+| city   | totalsales |
++--------+------------+
+| Indore |  153000.00 |
+| Delhi  |  107100.00 |
+| Bhopal |  105000.00 |
+| Pune   |   65800.00 |
+| Mumbai |   27400.00 |
++--------+------------+
+5 rows in set (0.04 sec)
+
+mysql>
