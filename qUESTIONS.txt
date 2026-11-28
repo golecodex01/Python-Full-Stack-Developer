@@ -1,0 +1,326 @@
+# =====================================================
+# PROJECT: EmployeePayrollSystem
+#
+# FOLDER STRUCTURE:
+#
+# EmployeePayrollSystem/
+#   database/
+#       connection.py
+#   dao/
+#       employee_dao.py
+#   service/
+#       employee_service.py
+#   main.py
+#
+# =====================================================
+
+
+# =====================================================
+# DATABASE LAYER
+# File: database/connection.py
+# =====================================================
+
+import mysql.connector
+
+class Database:
+
+    def get_connection():
+        con = mysql.connector.connect(
+            host="localhost",
+            user="root",
+            password="your_password",
+            database="company_db"
+        )
+        return con
+
+
+# =====================================================
+# DAO LAYER
+# File: dao/employee_dao.py
+# =====================================================
+
+from database.connection import Database
+
+class EmployeeDAO:
+
+    def add_employee(self, emp):
+        con = Database.get_connection()
+        cur = con.cursor()
+        q = "INSERT INTO employee VALUES(%s,%s,%s,%s,%s)"
+        cur.execute(q, emp)
+        con.commit()
+        con.close()
+
+    def update_employee(self, emp):
+        con = Database.get_connection()
+        cur = con.cursor()
+        q = "UPDATE employee SET emp_name=%s, salary=%s WHERE emp_id=%s"
+        cur.execute(q, (emp[1], emp[2], emp[0]))
+        con.commit()
+        count = cur.rowcount
+        con.close()
+        return count
+
+    def display_all(self):
+        con = Database.get_connection()
+        cur = con.cursor()
+        cur.execute("SELECT * FROM employee ORDER BY salary ASC")
+        data = cur.fetchall()
+        con.close()
+        return data
+
+    def department_report(self, dept):
+        con = Database.get_connection()
+        cur = con.cursor()
+        q = "SELECT * FROM employee WHERE department=%s"
+        cur.execute(q, (dept,))
+        data = cur.fetchall()
+        con.close()
+        return data
+
+    def salary_increment(self, data):
+        con = Database.get_connection()
+        cur = con.cursor()
+        q = "UPDATE employee SET salary=salary+(salary*%s/100) WHERE department=%s"
+        cur.execute(q, (data[1], data[0]))
+        con.commit()
+        count = cur.rowcount
+        con.close()
+        return count
+
+    def highest_paid(self):
+        con = Database.get_connection()
+        cur = con.cursor()
+        q = "SELECT * FROM employee WHERE salary=(SELECT MAX(salary) FROM employee)"
+        cur.execute(q)
+        data = cur.fetchall()
+        con.close()
+        return data
+
+    def above_average(self):
+        con = Database.get_connection()
+        cur = con.cursor()
+        q = "SELECT * FROM employee WHERE salary>(SELECT AVG(salary) FROM employee)"
+        cur.execute(q)
+        data = cur.fetchall()
+        con.close()
+        return data
+
+
+# =====================================================
+# SERVICE LAYER
+# File: service/employee_service.py
+# =====================================================
+
+from dao.employee_dao import EmployeeDAO
+
+class EmployeeService:
+
+    def __init__(self):
+        self.dao = EmployeeDAO()
+
+    def add_employee(self, emp):
+        if emp[0] <= 0 or emp[3] < 0 or emp[4] < 0:
+            return "Invalid employee details!"
+
+        try:
+            self.dao.add_employee(emp)
+            return "Employee added successfully!"
+        except Exception:
+            return "Employee ID already exists!"
+
+    def update_employee(self, emp):
+        if emp[2] < 0:
+            return "Salary cannot be negative!"
+
+        count = self.dao.update_employee(emp)
+
+        if count > 0:
+            return "Employee details updated successfully!"
+        return "Employee not found!"
+
+    def display_all(self):
+        return self.dao.display_all()
+
+    def department_report(self, dept):
+        data = self.dao.department_report(dept)
+
+        if not data:
+            return None
+
+        total = len(data)
+        avg = sum(float(emp[3]) for emp in data) / total
+
+        return data, total, avg
+
+    def salary_increment(self, data):
+        if data[1] < 0:
+            return "Increment percentage cannot be negative!"
+
+        count = self.dao.salary_increment(data)
+
+        if count > 0:
+            return "Salary increment applied successfully!", count
+        return None
+
+    def highest_paid(self):
+        return self.dao.highest_paid()
+
+    def above_average(self):
+        return self.dao.above_average()
+
+
+# =====================================================
+# MAIN LAYER
+# File: main.py
+# =====================================================
+
+from service.employee_service import EmployeeService
+
+service = EmployeeService()
+
+while True:
+
+    print("\n========== EMPLOYEE PAYROLL MANAGEMENT SYSTEM ==========")
+    print("1. Add Employee")
+    print("2. Update Employee")
+    print("3. Display All Employees")
+    print("4. Department-wise Employee Report")
+    print("5. Salary Increment")
+    print("6. Display Highest Paid Employee")
+    print("7. Display Employees Above Average Salary")
+    print("8. Exit")
+    print("========================================================")
+
+    ch = int(input("Enter your choice: "))
+
+    match ch:
+
+        case 1:
+            emp_id = int(input("Enter Employee ID: "))
+            name = input("Enter Employee Name: ")
+            dept = input("Enter Department: ")
+            salary = float(input("Enter Salary: "))
+            exp = int(input("Enter Experience: "))
+
+            print(service.add_employee((emp_id, name, dept, salary, exp)))
+
+        case 2:
+            emp_id = int(input("Enter Employee ID: "))
+            name = input("Enter New Employee Name: ")
+            salary = float(input("Enter New Salary: "))
+
+            print(service.update_employee((emp_id, name, salary)))
+
+        case 3:
+            data = service.display_all()
+
+            if data:
+                print("\nEmployee ID | Name | Department | Salary | Experience")
+                print("-------------------------------------------------------")
+                for emp in data:
+                    print(emp[0], "|", emp[1], "|", emp[2], "|", emp[3], "|", emp[4])
+            else:
+                print("No employees found!")
+
+        case 4:
+            dept = input("Enter Department Name: ")
+            result = service.department_report(dept)
+
+            if result:
+                data, total, avg = result
+
+                print("\nEmployees in", dept, "Department")
+                print("--------------------------------")
+
+                for emp in data:
+                    print(emp[0], "|", emp[1], "|", emp[3], "|", emp[4])
+
+                print("Total Employees:", total)
+                print("Average Salary:", format(avg, ".2f"))
+
+            else:
+                print("No employees found in this department!")
+
+        case 5:
+            dept = input("Enter Department Name: ")
+            per = float(input("Enter Increment Percentage: "))
+
+            result = service.salary_increment((dept, per))
+
+            if result:
+                print(result[0])
+                print("Number of employees updated:", result[1])
+            else:
+                print("No employees found in this department!")
+
+        case 6:
+            data = service.highest_paid()
+
+            if data:
+                print("\nHighest Paid Employee Details")
+                print("--------------------------------")
+
+                for emp in data:
+                    print("Employee ID:", emp[0])
+                    print("Employee Name:", emp[1])
+                    print("Department:", emp[2])
+                    print("Salary:", emp[3])
+                    print("Experience:", emp[4], "Years")
+            else:
+                print("No employees found!")
+
+        case 7:
+            data = service.above_average()
+
+            if data:
+                print("\nEmployees Having Salary Above Average")
+                print("--------------------------------------")
+
+                for emp in data:
+                    print("\nEmployee ID:", emp[0])
+                    print("Employee Name:", emp[1])
+                    print("Department:", emp[2])
+                    print("Salary:", emp[3])
+                    print("Experience:", emp[4], "Years")
+            else:
+                print("No employees found above average salary!")
+
+        case 8:
+            print("Thank you for using Employee Payroll Management System!")
+            break
+
+        case _:
+            print("Invalid choice!")
+
+
+# =====================================================
+# MYSQL DATABASE
+# Run separately in MySQL Workbench
+# =====================================================
+
+# CREATE DATABASE company_db;
+# USE company_db;
+
+# CREATE TABLE employee(
+#     emp_id INT PRIMARY KEY,
+#     emp_name VARCHAR(50),
+#     department VARCHAR(30),
+#     salary DECIMAL(10,2),
+#     experience INT
+# );
+
+# INSERT INTO employee VALUES
+# (101,'Amit','IT',45000,3),
+# (102,'Rahul','HR',35000,5),
+# (103,'Priya','IT',60000,7),
+# (104,'Neha','Finance',50000,4),
+# (105,'Rohit','IT',30000,2);
+
+# =====================================================
+# INSTALLATION:
+# pip install mysql-connector-python
+#
+# RUN:
+# python main.py
+# =====================================================

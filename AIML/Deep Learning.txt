@@ -1,0 +1,36 @@
+Deep Learning 
+CNN----Catches the image and break it into pixels 
+NLP----Natural Language Processing 
+
+NLG----natural language Generator 
+Tokenization ---beraking into parts 
+stop words====removing of meaning less words 
+Stemming and lemmatisation 
+
+
+N-gram=
+bag of words =(isse ek trh se bag me data rakhte he or isse frequency pta chal jati he ki konse words he or kitni bar aaya )
+
+TF-IDF
+
+8)Word Embeddings and word 2 vec 
+
+9)Named Entity  Recognition (NER)
+10)Sentiment Anaysis and text classification 
+
+
+====================================================
+Computer Vision 
+
+           main task of it '
+Image classification 
+Object Detection 
+image Segmentation 
+=======================================
+Transfer Learning 
+OCR 
+
+Video Analytics 
+
+
+
