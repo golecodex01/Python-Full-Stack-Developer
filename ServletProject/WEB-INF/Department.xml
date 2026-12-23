@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Departments>
+     <department>
+         <department_id > 101 </department_id>
+         <Department_name >CS </Department_name >
+         <Department_head> Mohit Gole </Department_head>
+         <number_of_employees>56 </number_of_employees>
+     </department>
+</Departments>

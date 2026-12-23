@@ -38,7 +38,7 @@ VALUES
 ('Deepak','Mumbai','Electronics','Speaker',5,3000,500,'2026-02-12','Card','Cancelled','Regular');
 
 
-
+ 
 
 Questions===>
 Find the total number of completed sales for each city where quantity is greater than 2. Display cities in descending order of sales count.

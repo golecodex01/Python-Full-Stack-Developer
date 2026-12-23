@@ -1,0 +1,16 @@
+.flexexample{
+    width: 1320px;
+    
+   
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.flexitems{
+    color: whitesmoke;
+    background: purple;
+    text-align: center;
+    width: 500px;
+    margin: 10px;
+}

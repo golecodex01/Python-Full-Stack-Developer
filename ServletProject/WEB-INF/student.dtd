@@ -1,0 +1,6 @@
+
+<!ELEMENT students (student)>
+<!ELEMENT student (name, branch, semester)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT branch (#PCDATA)>
+<!ELEMENT semester (#PCDATA)>

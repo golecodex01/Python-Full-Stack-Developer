@@ -1,0 +1,26 @@
+.main{
+    width: 1000px;
+    height: 540px;
+    background-color: black;
+
+
+}
+
+.toprow{
+    height: 100px;
+    width: 1000px;
+    text-align: center;
+    text-decoration: solid;
+    background-color: pink;
+}
+.row2{
+    height: 40px;
+    width: 1000px;
+    background-color: aqua;
+
+}
+.row2cl{
+    float: left;
+    width: 200px;
+    text-align: center;
+}

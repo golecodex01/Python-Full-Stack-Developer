@@ -32,5 +32,109 @@ OCR
 
 Video Analytics 
 
+================================================
+4dec2026
+AI=definition
+data -
+tabular 
+un tabular 
+
+
+Harness 
+       LLM  vscode harness 
+
+API==application processing interface 
+  https and http protocol 
+  Api banana ke tarike 
+  Fast API  ye p****
+  flask 
+JSON IS platform independent 
+agr 500 ki range ke kuch error ==Python error 
+400 ki range ==server ki problem 
+Software archtitecture '
+MCB===Model Context Protocol ----3rd party application ko ai se connect karna 
+
+llm===kuch action perform nhi krta he '
+*Authontication and Authorization 
+SHP 256 kya he or kyu use karte he 
+ssd 256 ,,,512,,,iss pattern me hi kyu rehtii 
+Unicide and Asci Value ==
+Lenting 
+
+++++ Data Science  +++++
+Study of data , processing 
+.CSV 
+ Probability 
+random variable ------
+descreate variable-------yes or no 0 or 1 
+Continous Variable 
+features ----column in MySQL 
+
+
+I  input feature     I output feature 
+name I study I Insta I placed or unplaced 
+lalu I 5     I 9     I placed 
+
+
+
+dataset=table 
+data preprocessing 
+Data Frame 
+
+MySQL se data lene ke liye 
+Extract 
+
+sql------------>python-->result set ---->CSV ------>pandas 
+                            (Extract )
+
+vector 
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
 
 

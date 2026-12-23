@@ -12,6 +12,7 @@ class StudentDAO:
             "create table if not exists students("
             "sid int primary key auto_increment,"
             "name varchar(50), marks int, age int)"
+            
         )
         db.commit()
         db.close()

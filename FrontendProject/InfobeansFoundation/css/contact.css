@@ -1,0 +1,144 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+
+.navbar {
+    background: white;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 10px 0;
+}
+
+.navbar-brand {
+    padding: 0 15px;
+}
+
+.navbar-brand img {
+    height: 50px;
+}
+
+.navbar-nav > li > a {
+    padding: 17px 18px;
+    font-weight: bold;
+    color: #333 !important;
+}
+
+.navbar-nav > li > a:hover {
+    background: #5cb85c !important;
+    color: white !important;
+}
+
+/* Contact Heading */
+
+.contact-heading {
+    background: #f2fbf2;
+    text-align: center;
+    padding: 60px 15px;
+}
+
+.contact-heading h1 {
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.contact-heading p {
+    color: #59626A;
+}
+
+/* Contact Section */
+
+.contact-section {
+    padding-top: 50px;
+    padding-bottom: 60px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #59626A;
+    line-height: 1.8;
+}
+
+.contact-info h4 {
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.contact-info a {
+    color: #438d43;
+}
+
+/* Contact Form */
+
+.contact-form {
+    padding: 25px;
+    background: #f8f8f8;
+    border-radius: 5px;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.contact-form button {
+    background: #5cb85c;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: #438d43;
+}
+
+
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    color: #ddd;
+}
+
+
+
+@media (max-width: 767px) {
+    .contact-info {
+        margin-bottom: 35px;
+    }
+
+    .contact-form {
+        padding: 18px;
+    }
+}
