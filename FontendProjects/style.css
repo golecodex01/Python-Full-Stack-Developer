@@ -1,0 +1,20 @@
+/* Brand colours */
+:root { --red: #e61e43; --navy: #16295c; --cream: #fdf4e7; }
+
+body { font-family: "Segoe UI", Arial, sans-serif; color: #222; }
+h1, h2, h3 { color: var(--navy); }
+h3 { font-size: 1.2rem; }
+section { padding-top: 48px; padding-bottom: 8px; }
+
+.navbar-brand { font-weight: bold; }
+.nav-link.active { border-bottom: 3px solid var(--red); }
+
+.banner { background: var(--cream); border-bottom: 5px solid var(--red); text-align: center; padding: 60px 16px; }
+
+.card { border-top: 4px solid var(--red); }
+.btn-brand { background: var(--red); color: white; }
+.btn-brand:hover { background: var(--navy); color: white; }
+.portrait { max-height: 420px; display: block; margin: auto; }
+
+footer { background: var(--navy); color: white; padding: 28px 12px; margin-top: 56px; }
+footer img { background: white; border-radius: 50%; padding: 4px; }
