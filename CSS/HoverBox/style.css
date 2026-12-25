@@ -1,0 +1,12 @@
+.hoverbox{
+    background-color: aqua;
+    width: 600px;
+    height: 500px;
+    transition: 2s;
+    
+}
+.hoverbox:hover{
+    background: brown;
+    color: yellow;
+
+}
